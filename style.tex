@@ -1,0 +1,31 @@
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,geometry,xcolor,enumitem,needspace,hyperref}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setmonofont{Latin Modern Mono}
+\usepackage{unicode-math}
+\setmathfont{Latin Modern Math}
+\newfontfamily\zhfont[ItalicFont=Noto Serif CJK SC]{Noto Serif CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .4pt
+\setlength{\emergencystretch}{1.5em}
+\geometry{a4paper,left=27mm,right=27mm,top=24mm,bottom=27mm}
+\definecolor{inkblue}{HTML}{174463}
+\definecolor{zhink}{HTML}{213D48}
+\hypersetup{unicode,colorlinks,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.12em plus .1em}
+\newif\ifparalleltext
+\ifdefined\Bilingual\paralleltexttrue\fi
+\newcommand{\bi}[2]{#1\ifparalleltext\par\smallskip{\normalfont\zhfont\color{zhink}#2\par}\fi}
+\newcommand{\pairedsec}[2]{\section{#1\ifparalleltext\texorpdfstring{\protect\\[-2pt]\normalfont\large\zhfont #2}{ / #2}\fi}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\urlstyle{same}
+\raggedbottom

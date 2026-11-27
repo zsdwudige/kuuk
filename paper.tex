@@ -1,0 +1,197 @@
+\title{Graceful Labelings of Trees with Prescribed Pendant Multiplicities\protect\\[.2em]
+\large and Unsigned Difference Spectra Modulo 7, 9, and 11
+\ifparalleltext\protect\\[.7em]\large\zhfont 预定逐点叶数的树的优美标号与模 7、9、11 的无向差谱\fi}
+\author{某数学专业学生\ifparalleltext\enspace{\zhfont 某数学专业学生}\fi\\[.22em]
+\normalsize Northwest A\&F University\\[-.05em]
+\small Yangling, Shaanxi 712100, China\\
+\small\href{mailto:19802988913@nwafu.edu.cn}{\nolinkurl{19802988913@nwafu.edu.cn}}
+\ifparalleltext\\[.2em]\small{\zhfont 西北农林科技大学，中国陕西杨凌 712100}\fi}
+\date{}
+\hypersetup{pdfauthor={某数学专业学生},pdftitle={Graceful Labelings of Trees with Prescribed Pendant Multiplicities and Unsigned Difference Spectra}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bi{Let $H$ be a rooted tree with $h\ge1$ edges. We give a graceful labeling of the tree obtained by attaching $L(v)$ leaves at each vertex $v$, provided every nonroot vertex receives at least as many leaves as it has children in $H$ and the root receives at least $2h(h+1)+16h+8$ leaves. The root has label zero. A second construction requires no lower bound on the leaf multiplicities at selected nonroot vertices under a branching condition. In particular, for two prescribed attachment vertices whose intervening vertices have degree at least three, a threshold on the total number of added leaves suffices uniformly in their distribution. We also show, using a finite verified extension lemma, that every tree has the vertex multiplicities and unsigned edge-difference multiplicities of a graceful labeling modulo $7$, $9$, and $11$. A seven-vertex example exhibits a modular labeling whose affine orbit contains no graceful integer labeling.}
+{设 $H$ 是一棵有 $h\ge1$ 条边的有根树，在每个顶点 $v$ 接入 $L(v)$ 片叶。若每个非根点接入的叶数至少为它在 $H$ 中的孩子数，且根处至少有 $2h(h+1)+16h+8$ 片新增叶，则所得树有优美标号，根取零。第二种构造在满足分叉条件时，无须给指定非根点的接叶数设下界。特别地，若两个指定接叶点之间的内部顶点度数都至少为三，则一个仅约束总叶数的阈值适用于任意两端分配。借助经有限证书核验的扩张引理，还证明了任意树在模 $7$、$9$、$11$ 下都能实现优美标号的顶点重数和无向边差重数。一个七顶点例子表明，某个模标号的整个仿射轨道都可能不含整数优美标号。}
+\end{abstract}
+\noindent\textbf{2020 MSC:} 05C78.
+\quad\textbf{Keywords:} graceful labeling, trees, pendant vertices, cyclic differences.
+\ifparalleltext\par\noindent{\zhfont\textbf{关键词}　优美标号，树，悬挂顶点，循环群差值。}\fi
+
+\pairedsec{Introduction}{引言}
+\bi{For a tree $T$ with $m$ edges, a graceful labeling is a bijection $f:V(T)\to\{0,\ldots,m\}$ such that the values $|f(u)-f(v)|$, for $uv\in E(T)$, are precisely $1,\ldots,m$. The assertion that every tree has such a labeling remains open. Gallian's survey \cite{gallian} describes known families, and Fang \cite{fang} verifies the assertion through order 35. Letzter, Pokrovskiy and Williams \cite{lpw} establish an asymptotic result on the number of distinct differences achievable by a bijection on the original integer interval.}
+{对一棵有 $m$ 条边的树 $T$，若双射 $f:V(T)\to\{0,\ldots,m\}$ 使所有边 $uv$ 的差值 $|f(u)-f(v)|$ 恰为 $1,\ldots,m$，则称 $f$ 为优美标号。每棵树是否都有优美标号仍是开放问题。Gallian 的综述 \cite{gallian} 汇集了已知树族，Fang \cite{fang} 完成了至多 35 个顶点的验证。Letzter、Pokrovskiy 与 Williams \cite{lpw} 对原整数区间上的双射可以实现多少种不同边差给出了渐近结果。}
+\bi{Superdock \cite[Section~5.2]{superdock} proved that attaching sufficiently many leaves at one prescribed vertex makes any fixed tree graceful. We consider several attachment vertices and prescribe their multiplicities independently. In the two-vertex setting, the central issue is uniformity: treating the leaves at the second vertex as part of a fixed core gives a threshold that may grow with their number. Our second construction gives a threshold independent of that number under an explicit condition on the core.}
+{Superdock \cite[§5.2]{superdock} 证明，在任意固定树的一个指定顶点接足够多的叶，所得树就优美。本文考虑多个接叶点，并预先分别给定各点叶数。在双点情形，统一阈值是关键。若把第二处的新增叶并入固定核心，第一处的充分叶数可以随第二处叶数改变。本文第二种构造在核心满足明确条件时给出与这种分配无关的阈值。}
+\bi{Reduction modulo $k$ retains the multiplicities of labels and folds the integer differences into the classes $t\sim-t$. The resulting condition uses unsigned differences. Grannell, Griggs and Holroyd \cite{ggh} fix the directions using the bipartition in modular gracious labeling. Cordial labeling as in \cite{cordial} uses endpoint sums. These distinctions matter for both the hypotheses and the interpretation of the modular theorem below.}
+{模 $k$ 约化保留顶点标号的重数，并把整数边差折叠到 $t\sim-t$ 的等价类。所得条件涉及无向差。Grannell、Griggs 与 Holroyd \cite{ggh} 的模 gracious 标号由二分部固定取差方向。文献 \cite{cordial} 中的 cordial 标号使用端点和。下面的模差谱定理以无向重数为准。}
+
+\bi{The parent--child encoding motivating the constructions separates the incidence pattern from the values assigned to it. If a root is labeled zero and nonroot vertices are in parent-first order, let $N_{v,u}=1$ when $u$ is the nonroot parent of $v$, and zero otherwise. The directed edge-difference vector is $(I-N)x$, with $x$ the nonroot vertex labels. Since $N$ is strictly lower triangular, the inverse is $I+N+\cdots+N^{m-1}$. Thus an assignment of signed differences determines the vertex values by path summation. The integer constructions below instead enforce both spectra locally through pairs, while the cyclic construction uses the same parent-first order to check edge differences at the moment a new vertex is assigned.}
+{所用构造源于将树的关联结构与赋值分开考虑的父子编码。令根标为零，非根点按父先子后的次序排列。当 $u$ 为 $v$ 的非根父点时令 $N_{v,u}=1$，其余取零。非根顶点编号向量为 $x$，相应有向边差向量为 $(I-N)x$。矩阵 $N$ 严格下三角，故逆矩阵为 $I+N+\cdots+N^{m-1}$。给定带符号边差，沿路径求和即可恢复顶点值。以下整数构造通过配对同时约束两套差谱，循环群构造则沿相同次序，在给新顶点赋值时检查其边差。}
+
+\pairedsec{An explicit construction on the integer interval}{整数区间上的显式构造}
+\bi{Write $H[L]$ for $H$ with $L(v)$ new leaves adjacent to each $v\in V(H)$. Let $p$ be the root, let $d(v)$ count the children of $v$ in $H$, and put $m=h+\sum_v L(v)$.}
+{记 $H[L]$ 为在 $H$ 的每个顶点 $v$ 接入 $L(v)$ 片新叶得到的树。根为 $p$，$d(v)$ 是 $v$ 在 $H$ 中的孩子数，$m=h+\sum_v L(v)$。}
+\begin{theorem}[Prescribed multiplicities]\label{thm:explicit}
+\bi{Suppose $h\ge1$, $L(v)\ge d(v)$ for $v\ne p$, and $L(p)\ge 2h(h+1)+16h+8$. Then $H[L]$ admits a graceful labeling with $f(p)=0$.}
+{若 $h\ge1$，且每个非根点满足 $L(v)\ge d(v)$，根处满足 $L(p)\ge 2h(h+1)+16h+8$，则 $H[L]$ 有使 $f(p)=0$ 的优美标号。}
+\end{theorem}
+
+\begin{lemma}[Pair allocation]\label{lem:pairs}
+\bi{Let $F\subseteq\{1,\ldots,m\}$ be a set of forbidden values. Let $B_1\ge\cdots\ge B_s$ be positive integers at most $m$, with requests $r_i$ for pairs summing to $B_i$. Write $K=\sum_i r_i$. If $2(K+2|F|)<B_s$, these requests can be met by mutually disjoint pairs in $\{1,\ldots,m\}\setminus F$.}
+{设 $F\subseteq\{1,\ldots,m\}$ 为禁用值集合，$B_1\ge\cdots\ge B_s$ 是不超过 $m$ 的正整数。要求为和 $B_i$ 选出 $r_i$ 对数。令 $K=\sum_i r_i$。若 $2(K+2|F|)<B_s$，可在 $\{1,\ldots,m\}\setminus F$ 中选出满足要求的两两不交数对。}
+\end{lemma}
+\begin{proof}
+\bi{Process the requests in the displayed order. Test $x=1,2,\ldots$, taking the next untested $x$ after either a rejection or a successful choice. At a request with sum $B_i$, reject $x$ if $x$ or $B_i-x$ is forbidden. Across all tests, $x$ strictly increases and $B_i-x$ strictly decreases, including when the sum changes. Thus at most $2|F|$ tests are rejected. Before the $K$-th success the tested low value is at most $K+2|F|$, and every corresponding high value is greater than that bound. The chosen low values are distinct, the chosen high values are distinct, and the two sets are disjoint.}
+{按给定次序依次处理需求。依次试 $x=1,2,\ldots$，无论跳过还是选取，都继续考察下一个未试过的 $x$。当前和为 $B_i$ 时，若 $x$ 或 $B_i-x$ 是禁用值，就跳过。所有尝试中 $x$ 严格递增，$B_i-x$ 严格递减，切换到下一组和时也如此。因此至多跳过 $2|F|$ 次。直到第 $K$ 次成功，所试低位均不超过 $K+2|F|$，对应高位都大于该界。选出的低位互异，高位互异，两组也不相交。}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:explicit}]
+\bi{List the nonroot vertices of $H$ as $v_1,\ldots,v_h$ in breadth-first order, enqueueing each parent's children consecutively. Define $a(p)=0$ and $a(v_i)=a(\operatorname{par}(v_i))+i$. The parent indices form a nondecreasing sequence. Induction on $i$ shows that $a(v_i)$ is strictly increasing. Each $a(v_i)$ is a sum of distinct indices on a path, so $a(v_i)\le h(h+1)/2$. Let $E=2\lfloor m/2\rfloor$. Assign $f(p)=0$ and $f(v)=B(v)=E-2a(v)$ for $v\ne p$. With $A=h(h+1)+1$, we have $B(v)\ge m-A$. The root bound gives $m>2A$ and $m-A>4h$, so the $B(v)$ are distinct positive even integers above $m/2$ and $B(v)/2>2h$.}
+{按广度优先顺序列出非根点 $v_1,\ldots,v_h$，将同父的孩子连续入队。令 $a(p)=0$、$a(v_i)=a(\operatorname{par}(v_i))+i$。父点序号非降，对 $i$ 归纳可知 $a(v_i)$ 严格递增。$a(v_i)$ 是路径上不同序号之和，因此不超过 $h(h+1)/2$。令 $E=2\lfloor m/2\rfloor$。根编零，非根点编 $B(v)=E-2a(v)$。设 $A=h(h+1)+1$，则 $B(v)\ge m-A$。根部叶数界给出 $m>2A$ 和 $m-A>4h$，故 $B(v)$ 为严格大于 $m/2$ 的互异正偶数，且 $B(v)/2>2h$。}
+\bi{If a core edge joins $p$ to $v_i$, its length is $B(v_i)$. Otherwise let $u=\operatorname{par}(v_i)$ and assign the label $2i$ to one new leaf at $u$. The core edge and this leaf edge have lengths}
+{若核心边连接 $p$ 与 $v_i$，其长度就是 $B(v_i)$。否则令 $u=\operatorname{par}(v_i)$，在 $u$ 处选一片新叶，给它编号 $2i$。核心边与这条叶边的长度分别为}
+\[
+ B(u)-B(v_i)=2i,\qquad B(u)-2i=B(v_i).
+\]
+\bi{Each nonroot $u$ provides exactly $d(u)$ leaves at this step. If the number of unused leaves at $u$ is odd, assign $B(u)/2$ to one of them, whose edge then has length $B(u)/2$. The core labels, the labels $2i$, and the midpoints are pairwise disjoint by their ranges, and the midpoints are distinct. The set $F$ of all nonzero labels used so far has cardinality at most $3h$.}
+{这一步从每个非根点 $u$ 恰取 $d(u)$ 片叶。若 $u$ 剩下奇数片叶，再给其中一片标 $B(u)/2$，其边差等于该标号。核心编号、各个 $2i$ 和中点分处互不相交的区间，中点也彼此不同。目前使用的非零编号集合 $F$ 至多有 $3h$ 个元素。}
+\bi{There are now $2K$ unassigned leaves at nonroot vertices. Since $m-2K\ge h+L(p)$, the root bound gives $2(K+2|F|)\le 2K+12h<m-A\le\min_{v\ne p}B(v)$. Apply Lemma~\ref{lem:pairs}. A pair $x,B(u)-x$ at $u$ contributes the same two numbers as edge lengths, in reverse order. All numbers not yet assigned go to the $L(p)$ leaves at $p$, where each number is also its edge length. Counting vertices shows that every label is now used once. The displayed identities show that every positive label occurs once as an edge length.}
+{此时非根处共有 $2K$ 片未编号叶。由 $m-2K\ge h+L(p)$ 及根部界可得 $2(K+2|F|)\le 2K+12h<m-A\le\min_{v\ne p}B(v)$，应用引理~\ref{lem:pairs}。$u$ 处一对叶编号为 $x,B(u)-x$，对应边差恰为这两个数，次序交换。余下数字全部赋给 $p$ 处的 $L(p)$ 片叶，此处顶点编号就是边差。由顶点数可知编号各用一次，上述等式说明每个正编号恰作为边差出现一次。}
+\end{proof}
+
+\pairedsec{A branching condition for arbitrary multiplicities}{任意逐点叶数的分叉条件}
+\bi{Fix a set $S\subseteq V(H)\setminus\{p\}$ of possible nonroot attachment vertices. A child of $v$ is called marked if its rooted subtree contains a vertex of $S$. Write $t(v)$ for the number of marked children of $v$.}
+{固定可能的非根接叶点集合 $S\subseteq V(H)\setminus\{p\}$。若 $v$ 的某个孩子所带的子树含有 $S$ 中的顶点，则称该孩子被标记。记 $t(v)$ 为 $v$ 的被标记孩子数。}
+\begin{theorem}[Uniform attachment threshold]\label{thm:uniform}
+\bi{If $2t(v)\le d(v)$ for every $v\ne p$, there is a computable constant $C(H,p,S)$ with the following property. For every $L(p)\ge C(H,p,S)$ and all independently chosen $L(s)\ge0$ for $s\in S$, the resulting tree admits a graceful labeling with $p$ labeled zero. All other attachment multiplicities are zero.}
+{若所有非根点满足 $2t(v)\le d(v)$，则存在可计算常数 $C(H,p,S)$。当 $L(p)\ge C(H,p,S)$ 时，$S$ 中各点的叶数可独立取任意非负整数，所得树有使根取零的优美标号。其余点的新增叶数为零。}
+\end{theorem}
+\begin{proof}
+\bi{For each $s\in S$ with odd $L(s)$, put one of its new leaves into the core. There are finitely many resulting cores, and the marking inequality still holds. Fix one such core $H'$ with $h'$ edges. At each nonroot vertex pair every marked child with a distinct unmarked child. Pair the other children arbitrarily, leaving one singleton when necessary. We shall use these particular pairs throughout the construction.}
+{对新增叶数为奇数的每个 $s\in S$，先把一片对应新叶并入核心。得到的核心只有有限种，且标记不等式仍成立。固定其中一种有 $h'$ 条边的核心 $H'$。在每个非根点，将每个被标记孩子与不同的未标记孩子配对，再把其余孩子配对，必要时留下一个单点。后续构造均使用这些确定的配对。}
+\bi{First construct distinct rational values, positive away from the root, such that the two child values in a pair sum to the parent value and the singleton has half the parent value. Work upwards with each nonroot subtree temporarily normalized to root value $1$. Scale the singleton subtree by $1/2$ first. For each pair, scale the two already constructed subtrees by $z$ and $1-z$, with $0<z<1$. Intersections with earlier values and intersections between these two subtrees exclude only finitely many rational choices: each equality has the form $az=c$, $b(1-z)=c$, or $az=b(1-z)$ with positive coefficients. All descendants are strictly below the current subtree root. At $p$ use value zero and scale its child subtrees independently to avoid collisions. Clear denominators to obtain distinct integer values $c(v)$.}
+{先构造互异的有理数标号，除根外全为正。每对孩子的编号和等于父编号，单剩孩子取父编号的一半。自底向上构造，将每棵非根子树暂归一为首点编号 $1$。若有单剩孩子，先把其子树整体乘 $1/2$。随后每处理一对，就把两棵已构造好的子树分别乘 $z$、$1-z$，其中 $0<z<1$。与已放入的值发生冲突，或者两棵子树之间发生冲突，只排除有限多个有理数，因为等式形如 $az=c$、$b(1-z)=c$ 或 $az=b(1-z)$，系数均正。所有后代编号均严格低于当前子树首点。在 $p$ 取零，对它的各棵子树独立缩放以避碰。统一清除分母后得到互异的整数 $c(v)$。}
+\bi{Next define slopes $s(v)$ with $s(p)=0$ and $s(v)=1$ at each child of $p$. In a pair containing a marked child, give it the parent slope and its partner slope zero. In every other pair and at the singleton, give the children half the parent slope. The slopes lie in $[0,1]$, every vertex of $S$ has slope $1$, and the same pair and singleton identities hold for the slopes as for $c$. Let $D$ be a common positive denominator of the slopes, let $c_* =\max_v c(v)$, and put $T=D\lfloor(m-c_*)/D\rfloor$. Define}
+{再定义斜率 $s(v)$，取 $s(p)=0$，根的孩子全取 $1$。若一对孩子含有被标记者，就给它父斜率，给其搭档斜率零。其余孩子与单剩者均取父斜率的一半。斜率全落在 $[0,1]$，$S$ 中每个点均取 $1$，并满足和 $c$ 相同的配对及单点等式。令 $D$ 为斜率的正公分母，$c_* =\max_v c(v)$，$T=D\lfloor(m-c_*)/D\rfloor$，定义}
+\[
+ f(v)=c(v)+Ts(v)\qquad(v\in V(H')).
+\]
+\bi{For all sufficiently large $m$ these are distinct integers in $[0,m]$. Indeed, for unequal slopes an equality excludes at most one $T$, while equal slopes have unequal intercepts. Along an edge below the root the child slope is at most the parent slope, and the child intercept is smaller. The two differences at each pair therefore exchange the two child labels, and a singleton difference equals its child label. At the root, a child label directly gives the edge length. Thus the core edge lengths are exactly the nonzero core labels.}
+{当 $m$ 充分大时，这些数是 $[0,m]$ 中互异的整数。斜率不同的两个点至多在一个 $T$ 相撞，斜率相同的两个点截距互异。在根以下，每条边的子点斜率不超过父点斜率，且子点截距严格更小。因此每对孩子的两条边差交换这两个孩子的编号，单剩孩子的边差等于自身编号。根的子边长度直接等于孩子编号。故核心边长恰为核心的非零顶点编号。}
+\bi{Let $F$ be the set of the $h'$ nonzero core labels, and let $2K=m-h'-L(p)$ be the number of leaves still to be assigned at vertices of $S$. Each of their parent labels is at least $T\ge m-c_*-D$. With $L(p)$ sufficiently large, $2(K+2h')<m-c_*-D$. Apply Lemma~\ref{lem:pairs}, and put the remaining labels on the root leaves. All lower bounds used here can be read off from the finite set of intercepts and slopes, and taking the maximum over the finitely many $H'$ gives a uniform threshold.}
+{设 $F$ 为核心的 $h'$ 个非零编号，在 $S$ 中各点尚须赋值的叶子共 $2K=m-h'-L(p)$ 片。它们的父编号都至少为 $T\ge m-c_*-D$。当 $L(p)$ 充分大时，$2(K+2h')<m-c_*-D$。应用引理~\ref{lem:pairs}，再把余下编号给根部叶子。各项所需下界均可由有限的截距、斜率算出。对所有奇偶变体 $H'$ 取阈值最大者即得统一界。}
+\end{proof}
+\begin{corollary}\label{cor:two}
+\bi{Let $p$ and $q$ be distinct vertices of a fixed tree $H$. Suppose that every internal vertex of their path has degree at least three in $H$. Then there is a constant $N(H,p,q)$ such that attaching $A$ leaves at $p$ and $B$ leaves at $q$ yields a graceful tree for all $A,B\ge0$ with $A+B\ge N(H,p,q)$.}
+{设 $p,q$ 是固定树 $H$ 的不同顶点，二者路径上的所有内部顶点在 $H$ 中的度数至少为三。则存在常数 $N(H,p,q)$，对任意 $A,B\ge0$，只要 $A+B\ge N(H,p,q)$，在 $p,q$ 分别接 $A,B$ 片叶得到的树便优美。}
+\end{corollary}
+\begin{proof}
+\bi{Use the vertex receiving more leaves as the root and take the other vertex as the unique member of $S$. At any nonroot vertex with a marked child, the path hypothesis gives a second child. Twice the larger of the two constants in Theorem~\ref{thm:uniform} is an admissible $N(H,p,q)$.}
+{以接叶较多的点为根，把另一点作为 $S$ 的唯一元素。每个有被标记孩子的非根点均由路径条件保证至少还有一个孩子。取定理~\ref{thm:uniform} 两种定根方式所得常数的较大者的两倍，即可作为 $N(H,p,q)$。}
+\end{proof}
+
+\pairedsec{Unsigned difference spectra modulo odd integers}{奇数模下的无向差谱}
+\bi{Write $[t]_k$ for the orbit of a residue $t\in\Z/k\Z$ under negation. For a tree with $n$ vertices, the target vertex multiset consists of the residues of $0,\ldots,n-1$ and the target edge multiset consists of $[1]_k,\ldots,[n-1]_k$.}
+{记 $[t]_k$ 为 $t\in\Z/k\Z$ 在取负作用下的轨道。对一棵有 $n$ 个顶点的树，目标顶点重集是 $0,\ldots,n-1$ 的剩余类，目标边重集是 $[1]_k,\ldots,[n-1]_k$。}
+\begin{theorem}\label{thm:mod}
+\bi{For each $k\in\{7,9,11\}$ and every tree $T$, there is a map to $\Z/k\Z$ whose vertex multiset and unsigned edge-difference multiset are the targets above.}
+{对每个 $k\in\{7,9,11\}$ 及任意树 $T$，都存在到 $\Z/k\Z$ 的顶点赋值，使顶点重集与无向边差重集分别等于上述目标。}
+\end{theorem}
+\begin{lemma}[Finite extension lemma]\label{lem:block}
+\bi{Let $k\in\{7,9,11\}$. Take a rooted forest on $k$ new vertices and join each component root to a specified external parent. The external parent residues are arbitrary and need not be distinct. The new vertices can use each residue once while the $k$ new edges use the zero orbit once and each nonzero orbit twice.}
+{令 $k\in\{7,9,11\}$。在 $k$ 个新增顶点上取一个有根森林，每个分量根另接一个指定外部父点。外部父点的剩余类任意给定，允许相同。可以使新增点使用每个剩余类恰一次，并使 $k$ 条新增边的零差类出现一次、各非零差类出现两次。}
+\end{lemma}
+\begin{proof}[Proof of Theorem~\ref{thm:mod}, given Lemma~\ref{lem:block}]
+\bi{The assertion for $n\le k$ follows from ordinary graceful labelings, available by \cite{fang}. For $n>k$, order the vertices with each parent preceding its children and keep the first $n-k$ vertices. The retained vertices induce a nonempty tree. Each deleted component meets it through precisely the parent edge of its root, since all other deleted vertices in that component have deleted parents. Label the retained tree by induction, and apply Lemma~\ref{lem:block} with its residues as external labels. Each multiset grows by one full period: the new vertex residues correspond to $n-k,\ldots,n-1$ and the new edge residues to the same integers. For odd $k$, a complete period contains the zero orbit once and every nonzero orbit twice.}
+{当 $n\le k$ 时，直接将普通优美标号模 $k$ 约化。基例可由文献 \cite{fang} 得到。若 $n>k$，按父先子后的次序排列顶点，保留前 $n-k$ 点。保留点诱导非空连通子树。每个删除分量只有其根的父边接到保留树，因为该分量其余顶点的父点也已删除。先按归纳假设标保留树，把所得剩余类作为外部标号，应用引理~\ref{lem:block}。顶点与边差的新增部分各对应整数 $n-k,\ldots,n-1$，都是一个完整周期。奇数模的一个周期包含一个零差类和各两个非零差类。}
+\end{proof}
+
+\begin{proof}[Certificate proof of Lemma~\ref{lem:block}]
+\bi{A rooted forest on $k$ vertices is encoded by adjoining a dummy root. The resulting rooted tree is generated recursively as an unordered multiset of smaller rooted trees. Ordering each multiset by size and then by recursive code gives one representative per isomorphism type. For a rooted tree with child subtrees $U_1,\ldots,U_r$, its rooted automorphism group has order $\prod_i|\Aut(U_i)|\prod_C m_C!$, where $m_C$ counts children of type $C$. As a check on the generated types, summing $k!/|\Aut(U)|$ over all rooted representatives gives $(k+1)^{k-1}$ for each of the three values of $k$. The latter is the number of labeled trees with the dummy root fixed, by the Prüfer code.}
+{给森林加一个虚根，就把 $k$ 点有根森林编码成一棵有根树。有根树递归视作较小有根树的无序重集，按阶数、再按递归编码排序，可为每个同构类型生成一个代表。若孩子子树为 $U_1,\ldots,U_r$，其有根自同构群的阶为 $\prod_i|\Aut(U_i)|\prod_C m_C!$，其中 $m_C$ 计数类型 $C$ 的孩子。对所有有根代表 $U$ 求和 $k!/|\Aut(U)|$，三个模数均得到 $(k+1)^{k-1}$。根据 Prüfer 编码，这是固定虚根身份的有标号树总数，可用于核对生成形状。}
+\bi{For each forest, translate the external labels to set the first one to zero. Sort the labels of identical component types, and retain a tuple only if it is lexicographically no greater than the sorted tuple obtained by multiplying all entries by any unit. Every orbit has at least one retained tuple. Translations, unit multiplications and exchanges of identical components preserve the witness property, since the target edge multiset uses all nonzero orbits with the same multiplicity. This reasoning applies also at the composite modulus $9$.}
+{对每个森林，平移外部标号，使首个外部标号取零。将同构分量的外部标号排序，并且只保留字典序不大于任意单位乘法及组内重排所得元组的情形。每个轨道至少有一个保留元组。平移、单位乘法和同构分量交换保持证书性质，因为每个非零差类在目标边重集中出现同样多次。这一论证也适用于合数模 $9$。}
+\bi{The search assigns unused residues in parent-first order, accepting a step if the corresponding edge orbit has remaining capacity. A branch terminates on a repeated vertex residue or an exhausted orbit. At depth $k$ each residue is used once and the orbit capacities are all filled. Table~\ref{tab:cases} records the size of the certificate file for each modulus. An independent checker reads each witness and recomputes the multisets directly. It requires one valid witness for each retained tuple and rejects missing and surplus records.}
+{搜索按父先子后顺序试填未用的剩余类。仅在对应边差类仍有容量时接受一步。遇到顶点重号或边差容量用尽，就结束当前分支。到第 $k$ 层，各顶点剩余类恰用一次，边差类容量也全部填满。表~\ref{tab:cases} 给出各模数证书规模。独立检查程序逐行读取赋值并重算两个重集，要求每个保留元组恰有一行合法证书，并拒绝缺行或多行。}
+
+\begin{table}[htbp]
+\centering
+\caption{Forest types and checked external assignments\ifparalleltext\space\texorpdfstring{{\zhfont 森林类型与经核验的外部赋值}}{森林类型与经核验的外部赋值}\fi}
+\label{tab:cases}
+\begin{tabular}{rrr}
+\toprule
+$k$ & Forest types & Checked witnesses \\
+\midrule
+7 & 115 & 1,288 \\
+9 & 719 & 38,274 \\
+11 & 4,766 & 701,712 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{proof}
+
+\begin{proposition}[A one-parent block]\label{prop:hall}
+\bi{Let $p$ be prime. In a block of $p$ new vertices, suppose a single new vertex $v$ is the parent of any new vertices, with $k$ children, $1\le k<p$. Then arbitrary external residues can be extended so that the new vertex residues and the directed parent-to-child edge differences both form permutations modulo $p$.}
+{设 $p$ 为素数。一组 $p$ 个新增顶点中，只有一个新增顶点 $v$ 是其他新增顶点的父点，它有 $k$ 个孩子，且 $1\le k<p$。任意外部剩余类赋值都可以扩展，使新增顶点值和按父到子取的新增边差各组成模 $p$ 的一个排列。}
+\end{proposition}
+\begin{proof}
+\bi{Temporarily set the label of $v$ to $z$. The parent-label list $(a_i)$ for all new vertices has sum $kz+c$, with $c$ determined by the external labels. Take $z=-c/k$. Hall's theorem \cite{hall,brualdi} provides two permutations $(b_i)$ and $(d_i)$ of the group with $b_i-d_i=a_i$ for all $i$. Translating both permutations by $z-b_v$ keeps these differences and gives $v$ the prescribed value $z$. The new $b_i$ are therefore vertex labels and the new $d_i$ are their actual directed differences.}
+{暂设 $v$ 的编号为 $z$。所有新顶点的父编号列 $(a_i)$ 的总和为 $kz+c$，其中 $c$ 由外部标号确定。取 $z=-c/k$。由 Hall 的置换差定理 \cite{hall,brualdi}，可取群上的两个排列 $(b_i),(d_i)$，逐项满足 $b_i-d_i=a_i$。将两份排列同时平移 $z-b_v$，不改变这些差，且使 $v$ 的编号正好为 $z$。因此平移后的 $b_i$ 是新增顶点编号，新的 $d_i$ 恰为实际有向差。}
+\end{proof}
+
+\pairedsec{Limits of integer lifting}{整数提升的限制}
+\begin{proposition}\label{prop:affine}
+\bi{There exists a tree on seven vertices with a modulo $7$ labeling having the target unsigned difference multiset such that no invertible affine transformation followed by taking standard representatives is graceful.}
+{存在一棵七顶点树，它有满足目标无向差重集的模 $7$ 标号，但对该标号施加任意可逆仿射变换后取标准代表，都不能得到优美标号。}
+\end{proposition}
+\begin{proof}
+\bi{Use the edges $01,02,03,04,15,26$ on vertices $0,\ldots,6$. Put $a=(0,1,6,2,3,5,4)$. Its standard representatives have integer differences $1,6,2,3,4,2$ in the given edge order, giving two of each nonzero orbit. For a unit $u$, take the representatives of $ua+t$ for $t=0,\ldots,6$. The number of distinct differences is as follows. Replacing $u$ by $-u$ gives the same rows up to a permutation of translations, because $x\mapsto6-x$ preserves integer lengths.}
+{顶点为 $0,\ldots,6$，边取 $01,02,03,04,15,26$。置 $a=(0,1,6,2,3,5,4)$，按给定边序的整数差为 $1,6,2,3,4,2$，各非零无向差类出现两次。对每个单位 $u$，取 $ua+t$ 的标准代表，其中 $t=0,\ldots,6$。不同整数边差的个数如下。把 $u$ 改为 $-u$ 只须重排平移参数，因为 $x\mapsto6-x$ 保持整数边长。}
+\[
+\begin{array}{c|rrrrrrr}
+u\backslash t &0&1&2&3&4&5&6\\ \hline
+1&5&5&4&3&4&5&5\\
+2&5&4&4&3&4&4&5\\
+3&5&4&5&3&5&4&5
+\end{array}
+\]
+\bi{Every entry is below six. The same tree has the ordinary graceful labeling $(0,1,5,4,6,3,2)$.}
+{各项都小于六。同一棵树有普通优美标号 $(0,1,5,4,6,3,2)$。}
+\end{proof}
+
+\begin{proposition}[A three-vertex core]\label{prop:path}
+\bi{Suppose that all vertices outside the core path $p-v-q$ are leaves attached to $p$ or $q$. Prescribe $f(p)=0$, $f(q)=b$, $f(v)=a$ and let $Y$ be the set of labels at the leaves attached to $q$. A labeling by $0,\ldots,m$ is graceful if and only if $a=jb$ for an integer $j\ge2$ and}
+{设核心是一条三顶点路径 $p-v-q$，其余顶点都是接到 $p$ 或 $q$ 的叶。规定 $f(p)=0$、$f(q)=b$、$f(v)=a$，记 $q$ 处叶的编号集合为 $Y$。取值 $0,\ldots,m$ 的双射为优美标号，当且仅当 $a=jb$，其中 $j\ge2$ 为整数，而且}
+\[
+Y\cap(b,m]=\{2b,3b,\ldots,(j-1)b\},
+\qquad Y\cap[1,b-1]=b-\bigl(Y\cap[1,b-1]\bigr).
+\]
+\end{proposition}
+\begin{proof}
+\bi{Cancel the length $a$ and the labels of the leaves at $p$ from the equality of the positive vertex multiset and the edge multiset. The residual equality is $\{b\}\uplus Y=\{|a-b|\}\uplus\{|y-b|:y\in Y\}$. Reduce it to unsigned orbits modulo $b$. The $Y$ terms cancel orbit by orbit and force $b\mid a$. Thus $a=jb$ with $j\ge2$. For $z>b$, the equality gives $\mathbf1_Y(z)=\mathbf1_Y(z+b)+\mathbf1_{z=(j-1)b}$, since $z+b$ is the only possible positive preimage giving the difference $z$. Descending from $m$ yields the asserted high labels. For $0<z<b$, this leaves just the reflected preimage $b-z$, because $b+z$ is a high nonmultiple of $b$. At $z=b$ the equality holds automatically: $2b\in Y$ exactly when $j\ge3$. These count equations prove both directions.}
+{在正顶点重集和边长重集的等式中，消去长度 $a$ 和 $p$ 处叶编号。剩余等式为 $\{b\}\uplus Y=\{|a-b|\}\uplus\{|y-b|:y\in Y\}$。约化到模 $b$ 的无向类，$Y$ 的各项逐类抵消，故 $b\mid a$，即 $a=jb$，且 $j\ge2$。对 $z>b$，等式给出 $\mathbf1_Y(z)=\mathbf1_Y(z+b)+\mathbf1_{z=(j-1)b}$，因为能产生差 $z$ 的唯一正原像是 $z+b$。从 $m$ 向下递推得到所述高位编号。对 $0<z<b$，只剩反射原像 $b-z$，因为 $b+z$ 是高于 $b$ 的非倍数。对 $z=b$，等式自动成立，因为 $2b\in Y$ 恰在 $j\ge3$ 时成立。这些计数等式同时证明了必要性和充分性。}
+\end{proof}
+
+\pairedsec{Conclusion}{结论}
+\bi{The integer constructions give exact labelings for trees with an explicit supply of pendant vertices. The modular construction works for unrestricted tree shapes at the three specified moduli. Proposition~\ref{prop:affine} makes an additional selection problem explicit: an integer lifting argument must control the choice of modular witness and the resulting edge lengths simultaneously. The general graceful tree conjecture remains open.}
+{整数构造在叶子供给满足所给条件时得到精确标号。模构造在三个指定模数下适用于任意树形。命题~\ref{prop:affine} 给出另一个选择问题：整数提升必须同时控制模证书的选取和由它诱导的整数边长。一般优美树猜想仍然开放。}
+
+\paragraph{Author contribution.}
+\bi{某数学专业学生 formulated the research direction and proposed using the rooted parent--child structure to relate adjacency and incidence matrices to the matrix of edge weights. He suggested modeling each parent-to-child step by an arrow of a quiver and investigating transformations that can be inverted to recover vertex labels. These proposals motivated the structural encoding in the introduction and the search for local operations preserving the edge-difference multiset.}
+{某数学专业学生提出了研究方向，建议利用有根树的父子结构，研究邻接矩阵、关联矩阵与边权矩阵的关系。他提出将每一步父子传递视为箭图中的箭头，并探索能够反向恢复顶点编号的矩阵变换。这些想法为引言中的结构编码和保留边差重集的局部操作提供了出发点。}
+
+\paragraph{Disclosure of generative AI assistance.}
+\bi{ChatGPT (OpenAI) was used to explore and refine candidate constructions, develop the proof arguments and counterexamples presented here, write and run the computational searches and certificate checks, assist with literature discovery, and draft and edit the English manuscript. The computational appendix supplies the witness files and a verifier separate from the search program.}
+{本研究使用 OpenAI 的 ChatGPT 探索和改进候选构造，推导本文中的证明和反例，编写并运行计算搜索与证书核验，辅助查找文献，并起草、编辑英文稿。计算附录提供逐例证书及独立于搜索程序的核验器。}
+
+\paragraph{Computational materials.}
+\bi{The accompanying computational supplement includes the three witness files, the forest generator, the search program, and a separate verifier. Each witness line encodes residues in parent-first order using the letters \texttt{a}, \texttt{b}, and so on from residue zero. The verifier reads the generated forest list and streams the witness file for the selected modulus.}
+{随文计算附件包括三个证书文件、森林生成器、搜索程序和独立核验器。每行证书按父先子后编码顶点剩余类，用 \texttt{a}、\texttt{b} 等字母从零开始依次表示。核验器读入生成的森林表，并逐行检查所选模数的证书。}
+\begin{quote}\small
+\texttt{witness7.gz, witness9.gz, witness11.gz}\par
+\texttt{forest\_gen.py, forest\_witness.cpp, verify\_census.cpp}
+\end{quote}
+
+\input{bib}
+\end{document}

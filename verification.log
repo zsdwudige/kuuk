@@ -1,0 +1,6 @@
+7 : verified 115 forests and 1288 explicit simultaneous assignments
+9 : verified 719 forests and 38274 explicit simultaneous assignments
+11 : verified 4766 forests and 701712 explicit simultaneous assignments
+7 115 262144
+9 719 100000000
+11 4766 61917364224
