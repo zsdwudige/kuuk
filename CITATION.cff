@@ -1,11 +1,14 @@
 cff-version: 1.2.0
-message: "If you refer to this work, please cite this manuscript."
-title: "Graceful Labelings of Trees with Prescribed Pendant Multiplicities and Unsigned Difference Spectra Modulo 7, 9, and 11"
-type: article
+message: "For an individual paper, use its entry in CITATIONS.bib and cite the linked tagged release. Use this entry for the repository as a whole."
+title: "Kuuk: Graceful Tree Labelings Research Archive"
+type: software
 authors:
   - family-names: "某数学专业学生"
     affiliation: "Northwest A&F University"
+repository-code: "https://github.com/zsdwudige/kuuk"
+url: "https://github.com/zsdwudige/kuuk/releases/tag/paper-catalog-2026-11-28"
+date-released: 2026-11-28
 keywords:
   - graceful labeling
   - trees
-  - modular edge differences
+  - graph labeling
