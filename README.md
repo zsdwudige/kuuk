@@ -1,7 +1,7 @@
 # Kuuk · 优美树标号研究
 
 **Graceful Tree Labelings · Research Notes**  
-某数学专业学生· 西北农林科技大学 / Northwest A&F University
+某数学专业学生 · 西北农林科技大学 / Northwest A&F University
 
 13 篇研究稿及对应详证，涵盖分次箭图、添叶扩张、循环群与匹配收缩。一般优美树猜想仍未解决。
 
